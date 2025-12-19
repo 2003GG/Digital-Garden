@@ -1,10 +1,11 @@
 
   <?php  include "includes/header.php";
   session_start();
-  if(empty($_SESSION["first_name"]) && empty( $_SESSION["last_name"]) && empty( $_SESSION["email"]) && empty($_SESSION["id"])){
+  if(empty($_SESSION["id"])){
     header("Location: http://localhost:8080/connect.php");
 
   }
+
    
   ?>
 
@@ -34,12 +35,12 @@
         </div>
         <div class="flex flex-col items-center justify-between -mb-3">
             
-          <button class="inline-flex px-5 py-3 bg-green-300 rounded-md mb-3 cursor-pointer text-black hover:bg-green-600">
+          <button type="button" class="inline-flex px-5 py-3 bg-green-300 rounded-md mb-3 cursor-pointer text-black hover:bg-green-600">
             <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="flex-shrink-0 h-5 w-5 -ml-1 mt-0.5 mr-2">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
             </svg>
-             Gérer mes Thèmes
           </button>
+          <a href="themeAjoute.php"> Cree theme</a>
 
            <button class="duration-300 ease-out  inline-flex px-5 py-3  bg-green-300 cursor-pointer rounded-md mb-3 text-black hover:bg-green-600">
             <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="flex-shrink-0 h-5 w-5 -ml-1 mt-0.5 mr-2">

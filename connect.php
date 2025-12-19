@@ -6,9 +6,9 @@ if (isset($_POST["singIn"])) {
   $password = password_hash($_POST["password"]);
   $sql = "SELECT email FROM users WHERE email = '$email'";
   $result = mysqli_query($connection, $sql);
-
+  $user = mysqli_fetch_assoc($result);
   if(mysqli_num_rows($result) == 1) {
-    $user = mysqli_fetch_assoc($result);
+  
     if (password_verify($password, $user["pass_word"])) {
       echo "Correct";
       // sesstions----------------------------------------------------------
