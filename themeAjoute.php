@@ -3,12 +3,12 @@ include "config/database.php";
 
 session_start();
 
-if (isset($_POST["title"])) {
+if (isset($_POST["creat"])) {
     $title = $_POST["title"];
     $description = $_POST["description"];
     $color = $_POST["color"];
     $userId = $_SESSION["id"];
-    $sql = "INSERT INTO themes(name,color,user_id,description) VALUES('$title','$color','$userId','$description')";
+    $sql = "INSERT INTO themes(name,color,user_id,description) VALUES('$title','$color','$userId','$description');";
     $result = mysqli_query($connection, $sql);
 }
 ?>
@@ -33,10 +33,6 @@ if (isset($_POST["title"])) {
                 <div class="w-full">
 
 
-
-
-
-
                     <form class="grid grid-cols-1 gap-6 mt-8 md:grid-cols-2" method="POST" action="themeAjoute.php">
                         <div>
                             <label class="block mb-2 text-sm text-gray-600 dark:text-gray-200">title</label>
@@ -58,11 +54,14 @@ if (isset($_POST["title"])) {
                             <textarea rows="5" name="description" placeholder="description"
                                 class="w-full rounded-lg border border-stroke bg-transparent p-5 text-dark placeholder-dark-6 outline-hidden focus:border-primary dark:border-dark-3 dark:text-white dark:placeholder-dark-5"></textarea>
                             <div class="flex justify-between">
-                                <input value="creat" type="submit" id="creat"
+
+                                <input value="creat" type="submit" id="creat" name="creat"
                                     class="flex items-center  w-full px-6 py-3 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-green-300 rounded-md hover:bg-green-500 focus:outline-none  cursor-pointer">
 
-                                <input value="Cancel" type="submit" id="cancel"
+                                <button value="Cancel" type="submit" id="cancel"
                                     class="flex items-center  w-full px-6 py-3 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-green-300 rounded-md hover:bg-green-500 focus:outline-none  cursor-pointer">
+                                cancel    
+                                </button>
                             </div>
 
                         </div>

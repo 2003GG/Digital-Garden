@@ -25,6 +25,7 @@ CREATE TABLE themes(
   );
 
  SELECT * FROM users;
+ SELECT name, color,description FROM themes INNER join users ON themes.user_id = users.id;
  
  
  

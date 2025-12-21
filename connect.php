@@ -1,37 +1,37 @@
 <?php
 include "config/database.php";
 session_start();
+
 if (isset($_POST["singIn"])) {
-  $email = $_POST["email"];
-  $password = password_hash($_POST["password"]);
-  $sql = "SELECT email FROM users WHERE email = '$email'";
-  $result = mysqli_query($connection, $sql);
-  $user = mysqli_fetch_assoc($result);
-  if(mysqli_num_rows($result) == 1) {
-  
-    if (password_verify($password, $user["pass_word"])) {
-      echo "Correct";
-      // sesstions----------------------------------------------------------
-      $_SESSION["username"] = $user["first_name"];
-      $_SESSION["last_name"] = $user["last_name"];
-      $_SESSION["id"] = $user["id"];
-      header("Location: http://localhost:8080/dashbord.php");
 
+    $email = $_POST["email"];
+    $password = $_POST["password"]; 
 
+    $sql = "SELECT id, first_name, last_name, pass_word 
+            FROM users 
+            WHERE email = '$email'";
+
+    $result = mysqli_query($connection, $sql);
+
+    if (mysqli_num_rows($result) === 1) {
+
+        $user = mysqli_fetch_assoc($result);
+
+        if (password_verify($password, $user["pass_word"])) {
+
+        
+            $_SESSION["username"] = $user["first_name"];
+            $_SESSION["last_name"] = $user["last_name"];
+            $_SESSION["id"] = $user["id"];
+
+            header("Location: http://localhost:8080/dashbord.php");
+            exit;
+
+        } 
     }
-    else {
-      echo"incorrect password";
-    }
-
-      } else {
-    echo "failed";
-    header("Location: http://localhost:8080/connect.php");
-    //   echo '<script>alert("the account is not existe");</script>';
-
-
-  }
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -61,7 +61,14 @@ if (isset($_POST["singIn"])) {
               </div>
               <div class="mb-6">
                 <input type="password" placeholder="Password" id="password" name="password"
-                  class="w-full rounded-md border border-stroke bg-transparent px-5 py-3 text-base text-body-color outline-hidden focus:border-primary focus-visible:shadow-none dark:border-dark-3 dark:text-white" />
+                class="w-full rounded-md border border-stroke bg-transparent px-5 py-3 text-base text-body-color outline-hidden focus:border-primary focus-visible:shadow-none dark:border-dark-3 dark:text-white" />
+              <?
+               if ($_POST["singIn"]) : ?>
+              <p class="text-red-600">not existe</p>
+              
+
+              <? endif;?>
+              
               </div>
               <div class="mb-10">
                 <input type="submit" name="singIn" id="sing_in" value="sing in"
