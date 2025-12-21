@@ -8,9 +8,15 @@ if (isset($_POST["creat"])) {
     $description = $_POST["description"];
     $color = $_POST["color"];
     $userId = $_SESSION["id"];
-    $sql = "INSERT INTO themes(name,color,user_id,description) VALUES('$title','$color','$userId','$description');";
+    $sql = "INSERT INTO themes(title,color,desci_ption) VALUES('$title','$color','$description');";
     $result = mysqli_query($connection, $sql);
+        header("Location:http://localhost:8080/dashbord.php");
+
 }
+if (isset($_POST["cancel"])) {
+    header("location:Location:http://localhost:8080/dashbord.php");
+}
+
 ?>
 
 
@@ -33,7 +39,7 @@ if (isset($_POST["creat"])) {
                 <div class="w-full">
 
 
-                    <form class="grid grid-cols-1 gap-6 mt-8 md:grid-cols-2" method="POST" action="themeAjoute.php">
+                    <form class="grid grid-cols-1 gap-6 mt-8 md:grid-cols-2" method="post" action="themesAjoute.php">
                         <div>
                             <label class="block mb-2 text-sm text-gray-600 dark:text-gray-200">title</label>
                             <input type="text" placeholder="title" id="title" name="title"
@@ -58,7 +64,7 @@ if (isset($_POST["creat"])) {
                                 <input value="creat" type="submit" id="creat" name="creat"
                                     class="flex items-center  w-full px-6 py-3 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-green-300 rounded-md hover:bg-green-500 focus:outline-none  cursor-pointer">
 
-                                <button value="Cancel" type="submit" id="cancel"
+                                <button value="Cancel" type="submit" id="cancel"name="cancel"
                                     class="flex items-center  w-full px-6 py-3 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-green-300 rounded-md hover:bg-green-500 focus:outline-none  cursor-pointer">
                                 cancel    
                                 </button>

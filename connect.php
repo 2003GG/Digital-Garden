@@ -2,10 +2,12 @@
 include "config/database.php";
 session_start();
 
+$error = false;
+
 if (isset($_POST["singIn"])) {
 
     $email = $_POST["email"];
-    $password = $_POST["password"]; 
+    $password = $_POST["password"];
 
     $sql = "SELECT id, first_name, last_name, pass_word 
             FROM users 
@@ -19,18 +21,18 @@ if (isset($_POST["singIn"])) {
 
         if (password_verify($password, $user["pass_word"])) {
 
-        
             $_SESSION["username"] = $user["first_name"];
             $_SESSION["last_name"] = $user["last_name"];
             $_SESSION["id"] = $user["id"];
 
             header("Location: http://localhost:8080/dashbord.php");
             exit;
-
-        } 
-    }
+        }
+      }
+    $error = true;
 }
 ?>
+
 
 
 <!DOCTYPE html>
@@ -62,12 +64,9 @@ if (isset($_POST["singIn"])) {
               <div class="mb-6">
                 <input type="password" placeholder="Password" id="password" name="password"
                 class="w-full rounded-md border border-stroke bg-transparent px-5 py-3 text-base text-body-color outline-hidden focus:border-primary focus-visible:shadow-none dark:border-dark-3 dark:text-white" />
-              <?
-               if ($_POST["singIn"]) : ?>
-              <p class="text-red-600">not existe</p>
-              
-
-              <? endif;?>
+             <?php if ($error): ?>
+             <p class="text-red-600 mt-2">Email or password is incorrect</p>
+               <?php endif; ?>
               
               </div>
               <div class="mb-10">

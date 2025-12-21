@@ -7,7 +7,7 @@
 
   }
   else{
-    $sql = "SELECT themes.name,themes.color,themes.description FROM themes INNER JOIN users ON themes.user_id = users.id;";
+    $sql = "SELECT themes.title,themes.color,themes.desci_ption FROM themes INNER JOIN users ON themes.user_id = users.id;";
     $result = mysqli_query($connection,$sql); 
     $row=mysqli_fetch_all($result, MYSQLI_ASSOC);
   }
@@ -42,9 +42,10 @@
         <div class="flex flex-col items-center justify-between -mb-3">
             
           <button type="button" class="inline-flex px-5 py-3 bg-green-300 rounded-md mb-3 cursor-pointer text-black hover:bg-green-600">
-            <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="flex-shrink-0 h-5 w-5 -ml-1 mt-0.5 mr-2">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-            </svg><a href="themeAjoute.php"> Cree theme</a>
+             <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="flex-shrink-0 h-6 w-6 text-black -ml-1 mr-2">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            </svg><a href="themeAjoute.php">Create</a>
           </button>
           
 
@@ -76,11 +77,11 @@
         </div>
       </div>
       <section class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
-        <div class="flex items-center p-8  shadow rounded-lg" style="background-color :<?=$rw['color']?>">
-        <?php foreach ($row as $rw): ?>
+<div class="flex items-center p-8 shadow rounded-lg" style="background-color :<?=$rw['color']?>">
+<?php foreach ($row as $rw): ?>
          <div>
-            <span class="block text-2xl font-bold"><?=$rw['name']?></span>
-            <span class="block text-gray-500"><?=$rw['description']?></span>
+            <span class="block text-2xl font-bold"><?=$rw['title']?></span>
+            <span class="block text-gray-500"><?=$rw['descri_ption']?></span>
           </div>
         </div>
        <?php endforeach ?>
